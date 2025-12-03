@@ -1,0 +1,38 @@
+o Utilizați pentru texturare imagini cu transparență și fără. Ce observați?
+Fără transparență (BMP/JPG): textura este complet opacă, nu se vede nimic prin ea.
+
+Cu transparență (PNG, BMP 32-bit): zonele transparente devin vizibile prin obiect, iar zonele semi-transparente lasă să se vadă parțial scena.
+o Ce formate de imagine pot fi aplicate în procesul de texturare în
+OpenGL?
+OpenGL primește doar pixeli (RGB/RGBA).
+Formatele care pot fi folosite depind de loader-ul de imagini.
+
+În cazul nostru (C# + Bitmap):
+
+BMP
+
+PNG (susține transparență)
+
+JPG/JPEG
+
+GIF (doar primul cadru)
+
+TIFF
+
+Deci orice format suportat de Bitmap.
+o Specificați ce se întâmplă atunci când se modifică culoarea (prin
+manipularea canalelor RGB) obiectului texturat.
+Culoarea setată cu GL.Color se înmulțește cu textura.
+
+alb (1,1,1) → textura rămâne neschimbată
+
+gri (0.5,0.5,0.5) → textura devine mai întunecată
+
+roșu (1,0,0) → textura capătă o nuanță roșiatică
+
+În concluzie: culoarea modifică nuanța texturii.
+o Ce deosebiri există între scena ce utilizează obiecte texturate în modul
+iluminare activat, respectiv dezactivat?
+Iluminare dezactivată: textura apare uniformă, fără umbre, fără efecte de lumină.
+
+Iluminare activată: textura pare 3D — apar zone luminoase și zone în umbră, în funcție de lumină.
